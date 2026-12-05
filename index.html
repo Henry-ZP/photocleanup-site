@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>えらんで残す：写真整理・似た写真</title>
+  <meta name="description" content="えらんで残す：写真整理・似た写真。似た写真や「重複」「スクショ」などを、このiPhoneの中だけで整理できます。">
+  <style>
+:root {
+  --bg: #f3eee4;
+  --paper: #fffaf3;
+  --ink: #2c271f;
+  --muted: #6d655b;
+  --line: #e4dbce;
+  --accent: #3c6a56;
+  --accent-dark: #2b4f40;
+  --chip: #e7f1eb;
+  --shadow: 0 12px 36px rgba(44, 39, 31, 0.07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 420px at 8% -8%, #efe4d2 0%, transparent 60%),
+    var(--bg);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Yu Gothic", YuGothic, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+}
+a { color: var(--accent-dark); }
+a:hover { color: var(--accent); }
+.wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+header.site {
+  padding: 22px 0 0;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: rgba(255, 250, 243, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.nav-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  background: var(--chip);
+  color: var(--accent-dark);
+}
+main { padding: 36px 0 64px; }
+h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  margin: 40px 0 12px;
+  padding-top: 8px;
+}
+h3 { font-size: 16px; margin: 24px 0 8px; }
+p { margin: 0 0 16px; }
+.lede {
+  font-size: 17px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 24px 0 8px;
+}
+.grid .card h3 { margin-top: 0; }
+.pill {
+  display: inline-block;
+  background: var(--chip);
+  color: var(--accent-dark);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-dark); color: #fff; }
+.btn-ghost {
+  background: transparent;
+  color: var(--accent-dark);
+  border: 1px solid var(--line);
+}
+ul, ol { padding-left: 1.2em; margin: 0 0 16px; }
+li { margin: 0 0 8px; }
+.note {
+  background: var(--chip);
+  border-radius: 16px;
+  padding: 16px 18px;
+  color: var(--accent-dark);
+  margin: 20px 0;
+}
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 48px;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer.site .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--accent-dark); }
+.token {
+  font-family: ui-monospace, Menlo, monospace;
+  background: #f0e8dc;
+  padding: 1px 6px;
+  border-radius: 6px;
+  letter-spacing: 0;
+}
+@media (max-width: 560px) {
+  .nav { align-items: flex-start; flex-direction: column; }
+  main { padding-top: 28px; }
+}
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <rect x="2" y="5" width="11" height="10" rx="2" fill="white" opacity=".55"/>
+              <rect x="5" y="2" width="11" height="10" rx="2" fill="white"/>
+            </svg>
+          </span>
+          えらんで残す
+        </a>
+        <nav class="nav-links" aria-label="ページ">
+          <a href="index.html" aria-current="page">ホーム</a>
+          <a href="privacy.html">プライバシー</a>
+          <a href="support.html">サポート</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+
+      <p class="pill">iPhoneアプリ（iOS 15.0以降）</p>
+      <h1>えらんで残す</h1>
+      <p class="lede">「えらんで残す：写真整理・似た写真」は、似た写真や「重複」「スクショ」などを、このiPhoneの中だけで整理できます。似た写真のグループでは、はじめはベスト以外を削除候補にしますが、何枚残すか、全部残すかもあなたが選べます。削除は、確認してから。アカウント登録は不要です。</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>端末の中だけで判定</h3>
+          <p>似た写真、「重複」「スクショ」、大きな動画、ぼけた写真を、この端末の中で調べます。似た写真では、ピント（鮮鋭度）、お気に入り、解像度から「ベスト」を案内し、はじめはベスト以外を削除リストへ入れます。何枚残すか、全部残すかも選べます。完全に同じ写真は「重複」に入ります。写真を私たちのサーバーへ送ることはありません。</p>
+        </div>
+        <div class="card">
+          <h3>勝手には消しません</h3>
+          <p>削除リストを確認し、最後はiOS標準の確認画面で了承した写真だけが削除されます。iCloud写真にある写真も、システムを通じて同じ確認のあとで削除されます。</p>
+        </div>
+        <div class="card">
+          <h3>シンプルな買い切り</h3>
+          <p>毎日30枚まで無料で整理できます。枚数は、お使いの端末の日付が変わると（午前0時を過ぎたあと）リセットされます。すべての整理機能は、税込¥500の一回払いで解除できます。定期購入や広告はありません。</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="privacy.html">プライバシーポリシー</a>
+        <a class="btn btn-ghost" href="support.html">サポートとよくある質問</a>
+      </div>
+
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div>© 2026 張 鵬 / えらんで残す</div>
+      <div>
+        <a href="privacy.html">プライバシーポリシー</a>
+        &nbsp;·&nbsp;
+        <a href="support.html">サポート</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

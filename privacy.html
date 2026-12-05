@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プライバシーポリシー｜えらんで残す：写真整理・似た写真</title>
+  <meta name="description" content="えらんで残す：写真整理・似た写真のプライバシーポリシー。写真は端末内だけで処理し、外部に送信しません。">
+  <style>
+:root {
+  --bg: #f3eee4;
+  --paper: #fffaf3;
+  --ink: #2c271f;
+  --muted: #6d655b;
+  --line: #e4dbce;
+  --accent: #3c6a56;
+  --accent-dark: #2b4f40;
+  --chip: #e7f1eb;
+  --shadow: 0 12px 36px rgba(44, 39, 31, 0.07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 420px at 8% -8%, #efe4d2 0%, transparent 60%),
+    var(--bg);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Yu Gothic", YuGothic, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+}
+a { color: var(--accent-dark); }
+a:hover { color: var(--accent); }
+.wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+header.site {
+  padding: 22px 0 0;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: rgba(255, 250, 243, 0.86);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.nav-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  background: var(--chip);
+  color: var(--accent-dark);
+}
+main { padding: 36px 0 64px; }
+h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  margin: 40px 0 12px;
+  padding-top: 8px;
+}
+h3 { font-size: 16px; margin: 24px 0 8px; }
+p { margin: 0 0 16px; }
+.lede {
+  font-size: 17px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 24px 0 8px;
+}
+.grid .card h3 { margin-top: 0; }
+.pill {
+  display: inline-block;
+  background: var(--chip);
+  color: var(--accent-dark);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-dark); color: #fff; }
+.btn-ghost {
+  background: transparent;
+  color: var(--accent-dark);
+  border: 1px solid var(--line);
+}
+ul, ol { padding-left: 1.2em; margin: 0 0 16px; }
+li { margin: 0 0 8px; }
+.note {
+  background: var(--chip);
+  border-radius: 16px;
+  padding: 16px 18px;
+  color: var(--accent-dark);
+  margin: 20px 0;
+}
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 48px;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer.site .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--accent-dark); }
+.token {
+  font-family: ui-monospace, Menlo, monospace;
+  background: #f0e8dc;
+  padding: 1px 6px;
+  border-radius: 6px;
+  letter-spacing: 0;
+}
+@media (max-width: 560px) {
+  .nav { align-items: flex-start; flex-direction: column; }
+  main { padding-top: 28px; }
+}
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <rect x="2" y="5" width="11" height="10" rx="2" fill="white" opacity=".55"/>
+              <rect x="5" y="2" width="11" height="10" rx="2" fill="white"/>
+            </svg>
+          </span>
+          えらんで残す
+        </a>
+        <nav class="nav-links" aria-label="ページ">
+          <a href="index.html">ホーム</a>
+          <a href="privacy.html" aria-current="page">プライバシー</a>
+          <a href="support.html">サポート</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+
+      <p class="pill">プライバシーポリシー</p>
+      <h1>プライバシーポリシー</h1>
+      <p class="meta">最終更新日：2026年12月5日　／　運営者：張 鵬</p>
+      <p class="lede">この方針は、張 鵬が提供するiOSアプリ「えらんで残す：写真整理・似た写真」（主画面の表示名は「えらんで残す」。以下「本アプリ」）について説明します。本アプリに広告はなく、ユーザーを追跡することもありません。</p>
+
+      <div class="card">
+        <p style="margin:0;">本アプリは、写真の分析や整理をすべてお使いのiPhoneの中で行います。写真を、本アプリの運営者が管理するサーバーへアップロードすることはありません。本アプリのための独自サーバーもありません。アカウント登録もありません。</p>
+      </div>
+
+      <h2>1. 写真の取り扱い</h2>
+      <p>本アプリは、写真を整理するために、iOSの写真ライブラリへのアクセス許可を求めます。許可をいただけた範囲の写真・動画について、次の判定を端末内で行います。</p>
+      <ul>
+        <li>似た写真（グループごとに残す枚数を選べます。初期状態では「ベスト」以外が削除候補になりますが、複数残したり、全部残したりできます。「ベスト」はピントの良さ、お気に入り、解像度で案内します）</li>
+        <li>完全に同じ写真（「重複」。似た写真のグループには入りません）</li>
+        <li>スクリーンショット（「スクショ」）</li>
+        <li>大きな動画</li>
+        <li>ぼけた写真</li>
+      </ul>
+      <p>写真そのもの、サムネイル、撮影情報を、本アプリの運営者が外部のサーバーへ送ることはありません。本アプリに、そうした送信先はありません。判定に使う計算（似ているかの比較や鮮鋭度など）も、すべてこの端末の中で行います。</p>
+      <p>iCloud写真も対象です。iPhoneの容量を最適化していて、写真の本体が端末にない場合、表示や判定に必要な縮小画像は、iOSの写真のしくみを通じてAppleのiCloudからダウンロードされることがあります。このダウンロードはシステムが行うもので、本アプリの運営者のサーバーを経由しません。ファイルサイズの確認には、原画像をダウンロードしない方法を使います。</p>
+      <p>本アプリが写真を自動で削除することはありません。また、写真ライブラリへ新たに写真を保存する機能もありません。削除リストをご確認のうえ、操作を進めた場合でも、最後はiOS標準の削除確認画面が表示されます。そこでキャンセルすれば、写真は削除されません。iCloud写真にある写真を削除した場合も、この確認のあと、システムの扱いに従ってiCloud側も削除され、「最近削除した項目」に一定期間残ることがあります。</p>
+
+      <h2>2. 端末内にだけ残る情報</h2>
+      <p>本アプリは、次のような情報を、お使いの端末内（アプリの設定領域）に保存することがあります。これらの情報は、整理の続きや購入状態を覚えるためのもので、本アプリの運営者が外部へ送信することはありません。</p>
+      <ul>
+        <li>その日の整理枚数など、無料枠の利用状況（端末の日付が変わると使用数は0に戻ります）</li>
+        <li>買い切りを購入済みかどうか</li>
+        <li>残すと決めた写真など、整理の途中経過</li>
+      </ul>
+
+      <h2>3. アカウントとログイン</h2>
+      <p>本アプリに、会員登録やログインはありません。氏名、メールアドレス、電話番号などを、本アプリが収集することはありません。</p>
+
+      <h2>4. 広告と追跡</h2>
+      <p>広告はありません。広告識別子などを使って、ほかの会社のアプリやウェブサイトの情報と結びつける追跡（トラッキング）も行いません。</p>
+
+      <h2>5. アプリ内課金</h2>
+      <p>すべての整理機能は、税込¥500の一回払い（非消耗型のアプリ内課金）で解除できます。定期購入（サブスクリプション）はありません。お支払いはAppleを通じて行われます。クレジットカード番号などの支払い情報を、本アプリの運営者が受け取ることはありません。購入の記録や領収は、Appleのしくみに従って扱われます。</p>
+
+      <h2>6. 設定画面などから開くページ</h2>
+      <p>設定画面や買い切りのご案内から「プライバシーポリシー」「サポート」を選ぶと、Safariで本サイトの該当ページが開きます。開く先は、あらかじめ決められたこのサイトのURLだけです。本アプリの運営者が、その閲覧を収集することはありません。ページの公開場所であるGitHub Pagesのアクセスログは、GitHubの方針に従います。</p>
+
+      <h2>7. 第三者について</h2>
+      <p>写真の整理に、分析ツールや広告ネットワークは使いません。購入の確認や復元は、AppleのApp Store / StoreKitを通じて行われます。iCloud写真のダウンロードもAppleのシステムが行います。Apple自身が取り扱う情報については、<a href="https://www.apple.com/jp/privacy/" rel="noopener noreferrer">Appleのプライバシーポリシー</a>をご覧ください。</p>
+
+      <h2>8. お子さまの利用</h2>
+      <p>本アプリは、子ども向けに設計したものではありません。また、13歳未満のお子さまから、個人情報を意図して集めることもありません。</p>
+
+      <h2>9. お問い合わせ</h2>
+      <p>この方針や、本アプリにおける情報の取り扱いについてご質問がある場合は、次のメールアドレスまでご連絡ください。</p>
+      <p><a href="mailto:zpkby1314@gmail.com">zpkby1314@gmail.com</a></p>
+
+      <h2>10. 方針の変更</h2>
+      <p>内容を変更する場合は、このページを更新し、最終更新日を改めます。広告の導入など、情報の取り扱いが大きく変わる場合は、この方針も合わせて見直します。</p>
+
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div>© 2026 張 鵬 / えらんで残す</div>
+      <div>
+        <a href="privacy.html">プライバシーポリシー</a>
+        &nbsp;·&nbsp;
+        <a href="support.html">サポート</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
